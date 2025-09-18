@@ -55,6 +55,10 @@ contract Verifier is Ownable {
      */
     event ClaimTopicsUpdated(IClaimIssuer indexed trustedIssuer, uint256[] claimTopics);
 
+    constructor () Ownable(msg.sender) {
+        // NOP
+    }
+
     modifier onlyVerifiedSender() {
         require(verify(_msgSender()), "sender is not verified");
         _;

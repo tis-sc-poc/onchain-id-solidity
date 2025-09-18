@@ -37,8 +37,8 @@
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^2.0.1",
     "@nomiclabs/hardhat-solhint": "^3.0.0",
-    "@openzeppelin/contracts": "^4.8.3",
-    "hardhat": "^2.12.6",
+    "@openzeppelin/contracts": "^5.1.0",
+    "hardhat": "^2.14.0",
     "solhint-plugin-prettier": "^0.0.5",
     "solidity-coverage": "^0.8.2"
   }

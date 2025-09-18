@@ -36,7 +36,7 @@ contract IdentityProxy {
      *  by the implementation contract given by the Implementation Authority
      */
     // solhint-disable-next-line no-complex-fallback
-    fallback() external payable {
+    fallback() external {
         address logic = IImplementationAuthority(implementationAuthority()).getImplementation();
 
         // solhint-disable-next-line no-inline-assembly

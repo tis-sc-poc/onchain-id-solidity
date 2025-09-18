@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.17;
 
+import "@openzeppelin/contracts/utils/Strings.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 import "../factory/IdFactory.sol";
 
 using ECDSA for bytes32;
@@ -42,7 +44,7 @@ contract Gateway is Ownable {
      *  @dev Constructor for the ONCHAINID Factory Gateway.
      *  @param idFactoryAddress the address of the factory to operate (the Gateway must be owner of the Factory).
      */
-    constructor(address idFactoryAddress, address[] memory signersToApprove) Ownable() {
+    constructor(address idFactoryAddress, address[] memory signersToApprove) Ownable(msg.sender) {
         if (idFactoryAddress == address(0)) {
             revert ZeroAddress();
         }
@@ -118,14 +120,16 @@ contract Gateway is Ownable {
         }
 
         address signer = ECDSA.recover(
-            keccak256(
-                abi.encode(
-                    "Authorize ONCHAINID deployment",
-                    identityOwner,
-                    salt,
-                    signatureExpiry
+            MessageHashUtils.toEthSignedMessageHash(
+                keccak256(
+                    abi.encode(
+                        "Authorize ONCHAINID deployment",
+                        identityOwner,
+                        salt,
+                        signatureExpiry
+                    )
                 )
-            ).toEthSignedMessageHash(),
+            ),
             signature
         );
 
@@ -167,15 +171,17 @@ contract Gateway is Ownable {
         }
 
         address signer = ECDSA.recover(
-            keccak256(
-                abi.encode(
-                    "Authorize ONCHAINID deployment",
-                    identityOwner,
-                    salt,
-                    managementKeys,
-                    signatureExpiry
+            MessageHashUtils.toEthSignedMessageHash(
+                keccak256(
+                    abi.encode(
+                        "Authorize ONCHAINID deployment",
+                        identityOwner,
+                        salt,
+                        managementKeys,
+                        signatureExpiry
+                    )
                 )
-            ).toEthSignedMessageHash(),
+            ),
             signature
         );
 

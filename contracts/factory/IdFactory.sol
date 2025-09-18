@@ -31,9 +31,9 @@ contract IdFactory is IIdFactory, Ownable {
 
 
     // setting
-    constructor (address implementationAuthority) {
-        require(implementationAuthority != address(0), "invalid argument - zero address");
-        _implementationAuthority = implementationAuthority;
+    constructor (address implementationAuthority_) Ownable(msg.sender) {
+        require(implementationAuthority_ != address(0), "invalid argument - zero address");
+        _implementationAuthority = implementationAuthority_;
     }
 
     /**
@@ -243,13 +243,13 @@ contract IdFactory is IIdFactory, Ownable {
     // function used to deploy an identity using CREATE2
     function _deployIdentity
     (
-        string memory _salt,
-        address implementationAuthority,
-        address _wallet
+        string memory salt_,
+        address implementationAuthority_,
+        address wallet_
     ) private returns (address){
         bytes memory _code = type(IdentityProxy).creationCode;
-        bytes memory _constructData = abi.encode(implementationAuthority, _wallet);
+        bytes memory _constructData = abi.encode(implementationAuthority_, wallet_);
         bytes memory bytecode = abi.encodePacked(_code, _constructData);
-        return _deploy(_salt, bytecode);
+        return _deploy(salt_, bytecode);
     }
 }
